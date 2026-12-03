@@ -414,3 +414,7 @@ html:not(.com-movimento) .xicara { --xx: 23vw; --xs: .95; }
   html:not(.com-movimento) .xicara { --xx: 0px; --xy: 4svh; --xs: .62; }
   html:not(.com-movimento) .falas { position: relative; inset: auto; justify-content: flex-start; padding: calc(64px + 42svh) var(--sec-lado) var(--e7); }
 }
+
+/* 03/12: aberto agora? + endereço, logo abaixo dos botões da abertura */
+.chegada-info { margin-top: var(--e4); font: 600 var(--t-legenda)/1.5 var(--f-texto); letter-spacing: .01em; color: var(--creme); text-shadow: none; }
+.chegada-info a { color: inherit; text-underline-offset: 3px; }

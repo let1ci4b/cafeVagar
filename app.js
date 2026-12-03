@@ -3,6 +3,29 @@
 // a página fica completa e parada. O movimento só liga com a classe "com-movimento".
 (() => {
   "use strict";
+
+  // 03/12: aberto agora? (horário de Florianópolis), logo na abertura, como no JAMBO.
+  // Os horários abaixo precisam bater com os da seção Visite.
+  {
+    const HORARIO = [null, ["08:00", "19:00"], ["08:00", "19:00"], ["08:00", "19:00"], ["08:00", "19:00"], ["08:00", "19:00"], ["09:00", "18:00"]]; // domingo a sábado; null = fechado
+    const NOMES = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+    const info = document.getElementById("chegada-info");
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    const agora = Number(p.hour) * 60 + Number(p.minute);
+    const min = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+    const hora = (h) => { const [a, b] = h.split(":").map(Number); return a + "h" + (b ? String(b).padStart(2, "0") : ""); };
+    let texto = "Fechado agora";
+    const hoje = HORARIO[dia];
+    if (hoje && agora >= min(hoje[0]) && agora < min(hoje[1])) texto = `Aberto agora, até ${hora(hoje[1])}`;
+    else if (hoje && agora < min(hoje[0])) texto = `Fechado agora. Abrimos hoje às ${hora(hoje[0])}`;
+    else for (let k = 1; k <= 7; k++) {
+      const d = (dia + k) % 7, h = HORARIO[d];
+      if (h) { texto = `Fechado agora. Abrimos ${k === 1 ? "amanhã" : (d === 0 || d === 6 ? "no " : "na ") + NOMES[d]} às ${hora(h[0])}`; break; }
+    }
+    if (info) info.innerHTML = `<span>${texto}</span> · <a href="#visite">Rua das Flores, 128, Centro</a>`;
+  }
+
   // rodapé: o ano se atualiza sozinho (o HTML traz o ano como reserva)
   document.querySelectorAll(".js-ano").forEach((e) => { e.textContent = new Date().getFullYear(); });
   const raiz = document.documentElement;
