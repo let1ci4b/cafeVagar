@@ -381,3 +381,20 @@ html.links a, html.links button { outline: 2px dashed var(--ambar); outline-offs
 .com-movimento .notas li:nth-child(3) { transition-delay: .55s; }
 .com-movimento .sem-relogio.visivel .sem-relogio-texto, .com-movimento .sem-relogio.visivel .notas li, .com-movimento .sem-relogio.visivel .fios { opacity: 1; transform: none; }
 .com-movimento .sem-relogio { padding-top: var(--e9); }
+
+/* 03/12: botões lado a lado (Como chegar é a ação principal; WhatsApp para dúvidas) */
+.chegada-botoes, .visite-botoes { display: flex; flex-wrap: wrap; gap: var(--e4); }
+@media (max-width: 767px) {
+  .topo .botao--pequeno { padding: 0 var(--e4); white-space: nowrap; }
+  /* com letra grande, o cabeçalho quebra em duas linhas em vez de cortar o botão */
+  .topo { height: auto; min-height: 64px; flex-wrap: wrap; row-gap: 0; column-gap: var(--e4); }
+}
+/* 03/12: versão parada no celular: xícara em cima e textos embaixo, sem sobrepor (também com letra grande) */
+@media (max-aspect-ratio: 1/1) {
+  html:not(.com-movimento) .chegada-palco { height: auto; min-height: 100svh; }
+  html:not(.com-movimento) .chegada-camadas { inset: 0 0 auto 0; height: calc(64px + 40svh); }
+  html:not(.com-movimento) .xicara { --xy: 3svh; --xs: .42; }
+  html:not(.com-movimento) .falas { position: relative; inset: auto; padding: calc(64px + 40svh) var(--sec-lado) var(--e7); display: grid; gap: var(--e5); }
+  html:not(.com-movimento) .fala, html:not(.com-movimento) .fala--titulo { position: static; max-width: none; }
+  html:not(.com-movimento) .frase { margin-bottom: var(--e5); }
+}

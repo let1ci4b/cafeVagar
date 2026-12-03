@@ -275,8 +275,10 @@
     ajustarTopo();
     if (!movimento) return;
     let continuar = false;
-    for (const t of trilhas) {
-      const alvo = progresso(t.el);
+    // 03/12: primeiro mede tudo, depois desenha (medir depois de desenhar obrigava o navegador a recalcular a página a cada quadro)
+    const alvos = trilhas.map((t) => progresso(t.el));
+    for (let k = 0; k < trilhas.length; k++) {
+      const t = trilhas[k], alvo = alvos[k];
       if (alvo === null) continue;
       if (t.atual < 0) t.atual = alvo;
       else t.atual += (alvo - t.atual) * 0.12;
@@ -288,9 +290,15 @@
 
   /* ================= Cabeçalho ================= */
   let ultimaRolagem = scrollY;
+  // 03/12: a posição do fim da abertura só muda com o tamanho da tela; guardada para não medir a cada quadro
+  let fimChegada = 0;
+  const medirChegada = () => { fimChegada = chegada.offsetTop + chegada.offsetHeight - innerHeight; };
+  medirChegada();
+  addEventListener("resize", medirChegada);
+  addEventListener("load", medirChegada);
+  if (window.ResizeObserver) new ResizeObserver(medirChegada).observe(chegada);
   function ajustarTopo() {
     const y = scrollY;
-    const fimChegada = chegada.offsetTop + chegada.offsetHeight - innerHeight;
     topo.classList.toggle("com-fundo", y > Math.max(40, fimChegada - 64));
     if (Math.abs(y - ultimaRolagem) > 4) {
       topo.classList.toggle("escondido", y > ultimaRolagem && y > 120);
