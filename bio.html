@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Vagar · links</title>
+<meta name="description" content="Os links do Café Vagar: como chegar, cardápio, o lugar e o site completo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15110E">
+<link rel="icon" href="assets/icone/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="estilo.css">
+<style>
+/* Página /bio (link da bio do Instagram). Usa só as cores e medidas do site. */
+.bio{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:24px;max-width:540px;margin:0 auto;padding:64px 24px 32px;text-align:center}
+.bio-logo{display:block;width:0;height:auto}
+.bio-logo svg{display:block;width:100%;height:auto}
+.bio h1{margin:0;font:italic 400 calc(clamp(34px,8vw,48px) * var(--fs,1))/1.1 var(--f-titulo);color:var(--creme)}
+.bio-frase{margin:0;color:var(--areia);max-width:34ch;font-size:calc(17px * var(--fs,1));line-height:1.5}
+.bio-links{display:grid;gap:12px;width:100%;list-style:none;padding:0;margin:0}
+.bio-links li{margin:0}
+.bio-link{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 20px;border:2px solid var(--ambar);border-radius:999px;color:var(--ambar);background:var(--noite);font:600 calc(17px * var(--fs,1))/1.25 var(--f-texto);text-decoration:none;transition:background-color .2s}
+.bio-link:hover{background:var(--balcao)}
+.bio-link--principal{background:var(--ambar);color:var(--noite)}
+.bio-link--principal:hover{background:var(--ambar-hover)}
+.bio-link:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.bio-info{margin:0;font-size:calc(15px * var(--fs,1));line-height:1.5;color:var(--areia)}
+.bio-rodape{max-width:540px;margin:0 auto;padding:0 24px 112px;text-align:center;font-size:calc(14px * var(--fs,1));line-height:1.5;color:var(--areia)}
+.bio-rodape p{margin:0}
+.bio-rodape p+p{margin-top:8px}
+.bio-rodape a{display:inline-block;padding:10px 4px;color:inherit}
+</style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <main class="bio" id="conteudo" tabindex="-1">
+    <h1>Café Vagar</h1>
+    <p class="bio-frase">O tempo passa. <em>O café fica.</em></p>
+    <ul class="bio-links">
+      <li><a class="bio-link bio-link--principal" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+das+Flores+128+Florian%C3%B3polis" target="_blank" rel="noopener">Como chegar<span class="oculto"> (abre o Google Maps)</span></a></li>
+      <li><a class="bio-link" href="index.html#cardapio">Ver o cardápio</a></li>
+      <li><a class="bio-link" href="index.html#o-lugar">Conhecer o lugar</a></li>
+      <li><a class="bio-link" href="https://wa.me/5548984395620?text=Oi!%20Vi%20o%20site%20do%20Caf%C3%A9%20Vagar%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Tirar dúvidas pelo WhatsApp<span class="oculto"> (abre o WhatsApp)</span></a></li>
+      <li><a class="bio-link" href="index.html">Ver o site completo</a></li>
+    </ul>
+    <p class="bio-info">Seg. a sex. 8h–19h · Sáb. 9h–18h · Dom. fechado<br>Rua das Flores, 128 · Centro, Florianópolis (SC)</p>
+  </main>
+
+  <footer class="bio-rodape">
+    <p>Exemplo fictício de portfólio · endereço, horários e preços inventados</p>
+    <p><a href="acessibilidade.html">Acessibilidade</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://portfolio-85x.pages.dev/">Site por Letícia Beatriz</a></p>
+  </footer>
+</body>
+</html>
