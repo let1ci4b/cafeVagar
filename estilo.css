@@ -296,7 +296,7 @@ html:not(.com-movimento) .fala--titulo { top: calc(64px + 6svh); bottom: auto; }
 /* ---------- 7. Visite e rodapé ---------- */
 .visite-titulo { font-size: var(--t-display); line-height: 1; letter-spacing: -0.025em; font-variation-settings: "opsz" 144; max-width: 12ch; margin-left: 0; }
 .visite > * { margin-left: max(0px, calc((100% - var(--max)) / 2)); }
-.visite-dados { display: grid; gap: var(--e7); margin: var(--e8) 0 var(--e7); }
+.visite-dados { display: grid; gap: var(--e7); margin-top: var(--e8); margin-bottom: var(--e7); }
 .visite-dados dt { font-size: var(--t-legenda); color: var(--areia); letter-spacing: .01em; margin-bottom: var(--e2); }
 .visite-dados dd { margin: 0; font: 300 var(--t-h3)/1.35 var(--f-titulo); font-variation-settings: "opsz" 36; }
 @media (min-width: 768px) { .visite-dados { grid-template-columns: repeat(2, minmax(0, 32ch)); gap: var(--e8); } }
@@ -389,12 +389,28 @@ html.links a, html.links button { outline: 2px dashed var(--ambar); outline-offs
   /* com letra grande, o cabeçalho quebra em duas linhas em vez de cortar o botão */
   .topo { height: auto; min-height: 64px; flex-wrap: wrap; row-gap: 0; column-gap: var(--e4); }
 }
-/* 03/12: versão parada no celular: xícara em cima e textos embaixo, sem sobrepor (também com letra grande) */
+/* 03/12: versão parada (sem animação), redesenhada: um bloco só, com hierarquia clara.
+   Título grande, frase menor de apoio e botões juntos; a xícara grande ao lado (computador) ou em cima (celular). */
+html:not(.com-movimento) .fala--credito { display: none; }
+html:not(.com-movimento) .falas {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  padding: 64px var(--sec-lado) 0; gap: var(--e5);
+}
+html:not(.com-movimento) .fala, html:not(.com-movimento) .fala--titulo { position: static; max-width: 40rem; }
+html:not(.com-movimento) .frase {
+  font: 300 var(--t-h3)/1.4 var(--f-titulo); letter-spacing: 0; font-variation-settings: "opsz" 36;
+  color: var(--creme); opacity: .9; margin-bottom: var(--e6); max-width: 40rem; text-wrap: balance;
+}
+html:not(.com-movimento) .frase br { display: none; }
+html:not(.com-movimento) .frase em { margin-left: .25em; }
+html:not(.com-movimento) .xicara { --xx: 23vw; --xs: .95; }
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  html:not(.com-movimento) .xicara { --xx: 28vw; --xs: .75; }
+  html:not(.com-movimento) .fala, html:not(.com-movimento) .fala--titulo { max-width: 46vw; }
+}
 @media (max-aspect-ratio: 1/1) {
   html:not(.com-movimento) .chegada-palco { height: auto; min-height: 100svh; }
-  html:not(.com-movimento) .chegada-camadas { inset: 0 0 auto 0; height: calc(64px + 40svh); }
-  html:not(.com-movimento) .xicara { --xy: 3svh; --xs: .42; }
-  html:not(.com-movimento) .falas { position: relative; inset: auto; padding: calc(64px + 40svh) var(--sec-lado) var(--e7); display: grid; gap: var(--e5); }
-  html:not(.com-movimento) .fala, html:not(.com-movimento) .fala--titulo { position: static; max-width: none; }
-  html:not(.com-movimento) .frase { margin-bottom: var(--e5); }
+  html:not(.com-movimento) .chegada-camadas { inset: 0 0 auto 0; height: calc(64px + 42svh); }
+  html:not(.com-movimento) .xicara { --xx: 0px; --xy: 4svh; --xs: .62; }
+  html:not(.com-movimento) .falas { position: relative; inset: auto; justify-content: flex-start; padding: calc(64px + 42svh) var(--sec-lado) var(--e7); }
 }
